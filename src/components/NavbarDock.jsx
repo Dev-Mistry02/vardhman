@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Calculator, Copy, Home, LayoutGrid, Phone, Settings, ShoppingBag, Sliders } from 'lucide-react';
 import { CONTACT_INFO } from '../data.js';
 
 export default function NavbarDock({ activeNav, setActiveNav, shortlistCount, onOpenShortlist, onCopyPhone }) {
+  const navigate = useNavigate();
   const navItems = useMemo(
     () => [
       { id: 'home', label: 'Home', icon: Home },
@@ -32,7 +34,7 @@ export default function NavbarDock({ activeNav, setActiveNav, shortlistCount, on
   }, [updateDockPill]);
 
   useEffect(() => {
-    const sections = ['home', 'collection', 'estimator', 'contact', 'admin'];
+    const sections = ['home', 'collection', 'estimator', 'contact'];
     const handleScroll = () => {
       const scrollY = window.scrollY + 240;
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -48,6 +50,10 @@ export default function NavbarDock({ activeNav, setActiveNav, shortlistCount, on
   }, [setActiveNav]);
 
   const scrollToSection = (id) => {
+    if (id === 'admin') {
+      navigate('/admin');
+      return;
+    }
     setActiveNav(id);
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };

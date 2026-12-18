@@ -192,10 +192,6 @@ export default function Hero({ getWhatsAppShortlistUrl, onCopyPhone, onQuickView
             ))}
           </div>
           <div className="relative z-10 h-full min-h-[620px] sm:min-h-[720px] lg:min-h-[760px] px-6 sm:px-12 lg:px-16 py-10 sm:py-14 flex flex-col justify-between">
-            {/* <div className="flex items-center justify-between">
-              <div className="w-12 h-12 rounded-full bg-white/90 text-slate-950 flex items-center justify-center font-display font-black text-xl">V</div>
-              <button type="button" onClick={onCopyPhone} className="rounded-full border border-white/30 bg-white/10 backdrop-blur-md px-4 py-2.5 text-white text-xs sm:text-sm font-semibold flex items-center gap-2"><Copy className="w-4 h-4" />Contact</button>
-            </div> */}
             <div className="max-w-3xl text-white pb-8">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-4 py-2 text-[11px] sm:text-xs uppercase tracking-[0.18em] mb-5"><Sparkles className="w-3.5 h-3.5" />Architectural surfaces</div>
               <h1 className="font-display text-[44px] sm:text-[68px] lg:text-[88px] leading-[0.94] tracking-[-0.055em] uppercase">Where spaces become <span className="block text-[#D9C2A5]">Timeless</span></h1>

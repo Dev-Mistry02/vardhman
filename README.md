@@ -208,6 +208,20 @@ npm run build
 NODE_ENV=production npm run server
 ```
 
+## Deploy to Render
+
+1. Push this repository to GitHub.
+2. In Render, select **New > Blueprint** and choose the repository.
+3. Render will use `render.yaml` to create the web service.
+4. Add `MONGODB_URI` as a secret environment variable:
+
+```env
+MONGODB_URI=mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/vardhman-showroom
+NODE_ENV=production
+```
+
+5. Deploy. The React app and `/api` backend will be served from the same Render URL.
+
 ## Environment Variables
 
 | Variable | Description | Default |

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Check, MessageCircle, Phone } from 'lucide-react';
 import NavbarDock from './components/NavbarDock.jsx';
 import Hero from './components/Hero.jsx';
@@ -8,9 +8,12 @@ import AreaEstimator from './components/AreaEstimator.jsx';
 import ProductModal from './components/ProductModal.jsx';
 import ShortlistDrawer from './components/ShortlistDrawer.jsx';
 import ContactFooter from './components/ContactFooter.jsx';
+import AdminPanel from './components/AdminPanel.jsx';
 import { CONTACT_INFO } from './data.js';
 
 function ShowroomApp() {
+  const location = useLocation();
+  const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
   const [activeNav, setActiveNav] = useState('home');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -67,6 +70,14 @@ function ShowroomApp() {
     setActiveNav('collection');
     document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+
+  if (normalizedPath === '/admin') {
+    return (
+      <main className="min-h-screen bg-[#FAFAF9] text-slate-900 font-sans">
+        <AdminPanel />
+      </main>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#FAFAF9] text-slate-900 selection:bg-[#B48A5A]/20 selection:text-slate-950 overflow-x-hidden relative font-sans">

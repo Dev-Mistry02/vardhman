@@ -88,10 +88,51 @@ function CategoryLane({ lane, items, isItemInShortlist, onToggleShortlist, onQui
 }
 
 export default function Collection({ selectedCategoryFilter, setSelectedCategoryFilter, searchQuery, setSearchQuery, isItemInShortlist, onToggleShortlist, onQuickView }) {
+  const [dynamicLanes, setDynamicLanes] = useState(CATEGORY_LANES);
+
+  useEffect(() => {
+    let active = true;
+    const loadDynamicImages = () => {
+      Promise.all(CATEGORY_LANES.map(async (lane) => {
+        try {
+          const response = await fetch(`/api/categories/${lane.id}/images`, { cache: 'no-store' });
+          if (!response.ok) return lane;
+          const result = await response.json();
+          const uploaded = result.images || [];
+          if (!uploaded.length) return lane;
+          return {
+            ...lane,
+            items: lane.items.map((item) => {
+              const productImages = uploaded.filter((image) => image.productId === item.id);
+              if (!productImages.length) return item;
+              const primary = productImages.find((image) => image.isPrimary) || productImages[0];
+              return {
+                ...item,
+                image: `/api/images/${primary.gridFsId}`,
+                images: productImages.map((image) => `/api/images/${image.gridFsId}`)
+              };
+            })
+          };
+        } catch {
+          return lane;
+        }
+      })).then((lanes) => {
+        if (active) setDynamicLanes(lanes);
+      });
+    };
+
+    loadDynamicImages();
+    const intervalId = window.setInterval(loadDynamicImages, 3000);
+    return () => {
+      active = false;
+      window.clearInterval(intervalId);
+    };
+  }, []);
+
   const visibleLanes = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return CATEGORY_LANES.filter((lane) => selectedCategoryFilter === 'all' || lane.id === selectedCategoryFilter).map((lane) => ({ ...lane, filteredItems: lane.items.filter((item) => !q || [item.name, item.category, item.finish, item.dimensions, item.description].some((value) => value.toLowerCase().includes(q))) })).filter((lane) => lane.filteredItems.length > 0);
-  }, [selectedCategoryFilter, searchQuery]);
+    return dynamicLanes.filter((lane) => selectedCategoryFilter === 'all' || lane.id === selectedCategoryFilter).map((lane) => ({ ...lane, filteredItems: lane.items.filter((item) => !q || [item.name, item.category, item.finish, item.dimensions, item.description].some((value) => value.toLowerCase().includes(q))) })).filter((lane) => lane.filteredItems.length > 0);
+  }, [dynamicLanes, selectedCategoryFilter, searchQuery]);
   return (
     <section id="collection" className="relative z-10 py-20 sm:py-28 px-4 sm:px-6 max-w-7xl mx-auto">
       <Reveal><div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8"><div><div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#9A7245] mb-2"><Compass className="w-3.5 h-3.5" />Category Galleries</div><h2 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">The Vardhman <span className="font-serif-accent italic font-medium text-[#9A7245]">Collection</span></h2><p className="text-slate-500 text-sm sm:text-base mt-2 max-w-2xl">Explore five dedicated auto-gliding architectural showcases. Hover or touch any lane to pause, inspect specs, or add items to your showroom shortlist.</p></div><div className="relative w-full lg:w-80"><Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" /><input type="text" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search granite, tiles, basins, WC..." className="w-full glass-white rounded-full pl-11 pr-10 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#B48A5A]/40" />{searchQuery && <button type="button" onClick={() => setSearchQuery('')} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400" aria-label="Clear search"><X className="w-4 h-4" /></button>}</div></div></Reveal>
