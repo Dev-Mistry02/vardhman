@@ -26,7 +26,7 @@ export default function AreaEstimator({ onAttachToForm }) {
     if (format === '2x4') return { netSqFt, recommendedSqFt, units: Math.ceil(recommendedSqFt / 16), unitLabel: 'Tile Boxes (2×4 ft • 2 slabs/box)', formatName: '2 × 4 ft Vitrified Slabs' };
     return { netSqFt, recommendedSqFt, units: Math.max(1, Math.ceil(recommendedSqFt / 32)), unitLabel: 'Large Slabs (4×8 ft • 32 sq.ft/slab)', formatName: '4 × 8 ft Large Architectural Slabs' };
   }, [length, width, format]);
-  const whatsappUrl = `https://wa.me/9199987033342?text=${encodeURIComponent(`Hello VARDHMAN Showroom, here are my room measurements:\n• Room Size: ${length} ft × ${width} ft\n• Net Area: ${estimate.netSqFt} sq.ft\n• Recommended Area (+10% Wastage): ${estimate.recommendedSqFt} sq.ft\n• Format: ${estimate.formatName}\n• Estimated Quantity: ${estimate.units} ${estimate.unitLabel}`)}`;
+  const whatsappUrl = `https://wa.me/919998703342?text=${encodeURIComponent(`Hello VARDHMAN Showroom, here are my room measurements:\n• Room Size: ${length} ft × ${width} ft\n• Net Area: ${estimate.netSqFt} sq.ft\n• Recommended Area (+10% Wastage): ${estimate.recommendedSqFt} sq.ft\n• Format: ${estimate.formatName}\n• Estimated Quantity: ${estimate.units} ${estimate.unitLabel}`)}`;
   return (
     <section id="estimator" className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
       <Reveal><div className="glass-white rounded-[36px] p-6 sm:p-10 relative overflow-hidden"><div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#F5E6D3]/70 blur-3xl" /><div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">

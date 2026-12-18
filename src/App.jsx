@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Check, MessageCircle, Phone } from 'lucide-react';
 import NavbarDock from './components/NavbarDock.jsx';
 import Hero from './components/Hero.jsx';
 import Collection from './components/Collection.jsx';
-// import MaterialStudio from './components/MaterialStudio.jsx';
 import AreaEstimator from './components/AreaEstimator.jsx';
 import ProductModal from './components/ProductModal.jsx';
 import ShortlistDrawer from './components/ShortlistDrawer.jsx';
 import ContactFooter from './components/ContactFooter.jsx';
 import { CONTACT_INFO } from './data.js';
 
-export default function App() {
+function ShowroomApp() {
   const [activeNav, setActiveNav] = useState('home');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -85,10 +85,33 @@ export default function App() {
         <div className="animate-ticker flex items-center gap-8">{[0, 1].map((dup) => <div key={dup} className="flex items-center gap-8 shrink-0">{['NATURAL GRANITE SLABS', 'LARGE-FORMAT VITRIFIED TILES', 'SCULPTED WASH BASINS', 'RIMLESS WALL-HUNG TOILETS', 'ARTISAN CERAMIC CREATIONS', `SHOWROOM HOTLINE: ${CONTACT_INFO.primaryPhoneDisplay}`].map((label, index) => <div key={`${dup}-${index}`} className="flex items-center gap-8"><span className="font-display font-bold tracking-[0.22em] text-xs sm:text-sm text-slate-700 whitespace-nowrap">{label}</span><span className="w-1.5 h-1.5 rotate-45 bg-[#B48A5A]" /></div>)}</div>)}</div>
       </div>
 
-      <Collection selectedCategoryFilter={selectedCategoryFilter} setSelectedCategoryFilter={setSelectedCategoryFilter} searchQuery={searchQuery} setSearchQuery={setSearchQuery} isItemInShortlist={isItemInShortlist} onToggleShortlist={toggleShortlist} onQuickView={(product) => setQuickViewProduct(product)} />
-      {/* <MaterialStudio onSavePairing={saveStudioPairing} /> */}
-      <AreaEstimator onAttachToForm={handleAttachEstimate} />
-      <ContactFooter shortlistCount={shortlist.length} getWhatsAppUrl={getWhatsAppShortlistUrl} onCopyPhone={handleCopyPhone} onLoadShortlist={handleLoadShortlist} />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <Collection
+                selectedCategoryFilter={selectedCategoryFilter}
+                setSelectedCategoryFilter={setSelectedCategoryFilter}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+                isItemInShortlist={isItemInShortlist}
+                onToggleShortlist={toggleShortlist}
+                onQuickView={(product) => setQuickViewProduct(product)}
+              />
+              {/* <MaterialStudio onSavePairing={saveStudioPairing} /> */}
+              <AreaEstimator onAttachToForm={handleAttachEstimate} />
+              <ContactFooter
+                shortlistCount={shortlist.length}
+                getWhatsAppUrl={getWhatsAppShortlistUrl}
+                onCopyPhone={handleCopyPhone}
+                onLoadShortlist={handleLoadShortlist}
+              />
+            </>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
 
       <div className="fixed bottom-24 lg:bottom-5 right-4 lg:right-5 z-30 flex flex-col items-center gap-3">
         <a
@@ -116,4 +139,8 @@ export default function App() {
       {toast && <div className="fixed top-20 lg:top-24 right-4 sm:right-6 z-50 max-w-xs w-full ios-dock rounded-2xl p-3.5 flex items-start gap-3"><div className="w-8 h-8 rounded-full bg-[#F6EFE6] border border-[#E5D4BE] flex items-center justify-center shrink-0"><Check className="w-4 h-4 text-[#9A7245]" /></div><div className="min-w-0"><div className="text-sm font-bold text-slate-900">{toast.title}</div>{toast.subtitle && <div className="text-xs text-slate-500 mt-0.5 truncate">{toast.subtitle}</div>}</div></div>}
     </div>
   );
+}
+
+export default function App() {
+  return <ShowroomApp />;
 }

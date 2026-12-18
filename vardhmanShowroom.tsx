@@ -45,10 +45,10 @@ export const CONTACT_INFO = {
   brand: 'VARDHMAN',
   tagline: 'Ceramic • Granite • Sanitaryware',
   primaryPhoneDisplay: '+91 99987 03342',
-  primaryPhoneRaw: '+9199987033342',
+  primaryPhoneRaw: '+919998703342',
   wholesalePhoneDisplay: '+91 99987 03342',
-  wholesalePhoneRaw: '+9199987033342',
-  whatsappNumber: '9199987033342',
+  wholesalePhoneRaw: '+919998703342',
+  whatsappNumber: '919998703342',
   address: 'Vardhman Granite & Ceramic, Chikhli - Vansda Rd, Anmol Society, Thala, Chikhli, Gujarat 396521',
   timings: 'Mon – Sat: 9:30 AM – 8:00 PM',
   sundayNote: 'Sunday: Private Showroom Appointments',
@@ -77,7 +77,7 @@ export const CATEGORY_LANES = [
     items: [
       {
         id: 'gr-1',
-        name: 'Bianco Carrara White Granite',
+        name: 'Granite 1',
         category: 'Granite Slabs',
         categoryId: 'granite',
         finish: 'Mirror Crystal Polish',
@@ -97,7 +97,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'gr-2',
-        name: 'Sierra Charcoal Natural Granite',
+        name: 'Granite 2',
         category: 'Granite Slabs',
         categoryId: 'granite',
         finish: 'Honed Architectural Matte',
@@ -117,7 +117,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'gr-3',
-        name: 'Calacatta Pearl Island Slab',
+        name: 'Granite 3',
         category: 'Granite Slabs',
         categoryId: 'granite',
         finish: 'Silk Bookmatch Polish',
@@ -137,7 +137,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'gr-4',
-        name: 'Alabaster Sand Countertop Stone',
+        name: 'Granite 4',
         category: 'Granite Slabs',
         categoryId: 'granite',
         finish: 'Velvet Lappato',
@@ -157,7 +157,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'gr-5',
-        name: 'Arctic Frost Quartz-Granite Slab',
+        name: 'Granite 5',
         category: 'Granite Slabs',
         categoryId: 'granite',
         finish: 'Ultra-Bright Polish',
@@ -188,7 +188,7 @@ export const CATEGORY_LANES = [
     items: [
       {
         id: 'tl-1',
-        name: 'Statuario Pearl Vitrified Slab',
+        name: 'Tile 1',
         category: 'Designer Tiles',
         categoryId: 'tiles',
         finish: 'High-Gloss Nano PGVT',
@@ -208,7 +208,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'tl-2',
-        name: 'Carving Travertine Matte Tile',
+        name: 'Tile 2',
         category: 'Designer Tiles',
         categoryId: 'tiles',
         finish: 'Tactile Micro-Carving',
@@ -228,7 +228,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'tl-3',
-        name: 'Monolith Full-Body Porcelain Tile',
+        name: 'Tile 3',
         category: 'Designer Tiles',
         categoryId: 'tiles',
         finish: 'Architectural Granular Matte',
@@ -248,7 +248,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'tl-4',
-        name: 'Nordic Limestone Floor Series',
+        name: 'Tile 4',
         category: 'Designer Tiles',
         categoryId: 'tiles',
         finish: 'Satin Velvet Glaze',
@@ -268,7 +268,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'tl-5',
-        name: 'Artisan Terracotta & Glaze Wall Tile',
+        name: 'Tile 5',
         category: 'Designer Tiles',
         categoryId: 'tiles',
         finish: 'Handcrafted Glazed Relief',
@@ -299,7 +299,7 @@ export const CATEGORY_LANES = [
     items: [
       {
         id: 'wb-1',
-        name: 'Aura Thin-Rim Vessel Basin',
+        name: 'Basin 1',
         category: 'Wash Basins',
         categoryId: 'basins',
         finish: '5mm Ultra-Slim Gloss Glaze',
@@ -319,7 +319,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'wb-2',
-        name: 'Solstice Integrated Vanity Basin',
+        name: 'Basin 2',
         category: 'Wash Basins',
         categoryId: 'basins',
         finish: 'Silky Anti-Stain Porcelain',
@@ -339,7 +339,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'wb-3',
-        name: 'Carrara Suite Sculpted Basin',
+        name: 'Basin 3',
         category: 'Wash Basins',
         categoryId: 'basins',
         finish: 'Mirror Ceramic Luster',
@@ -359,7 +359,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'wb-4',
-        name: 'Minimalist Floating Counter Sink',
+        name: 'Basin 4',
         category: 'Wash Basins',
         categoryId: 'basins',
         finish: 'Velvet Matte Porcelain',
@@ -379,7 +379,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'wb-5',
-        name: 'Atelier Pedestal & Counter Series',
+        name: 'Basin 5',
         category: 'Wash Basins',
         categoryId: 'basins',
         finish: 'Sculpted Satin Ceramic',
@@ -410,7 +410,7 @@ export const CATEGORY_LANES = [
     items: [
       {
         id: 'ts-1',
-        name: 'Aero Rimless Wall-Hung Closet',
+        name: 'Toilet 1',
         category: 'Toilet Seats & Sanitaryware',
         categoryId: 'toilets',
         finish: 'Antibacterial Mirror Glaze',
@@ -430,7 +430,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'ts-2',
-        name: 'Serene One-Piece Siphonic WC',
+        name: 'Toilet 2',
         category: 'Toilet Seats & Sanitaryware',
         categoryId: 'toilets',
         finish: 'Hydro-Shield Porcelain',
@@ -450,7 +450,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'ts-3',
-        name: 'Veloce Concealed Suite Sanitary Set',
+        name: 'Toilet 3',
         category: 'Toilet Seats & Sanitaryware',
         categoryId: 'toilets',
         finish: 'Ultra-Smooth Nano Glaze',
@@ -470,7 +470,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'ts-4',
-        name: 'Lumia Smart Comfort Ceramic Closet',
+        name: 'Toilet 4',
         category: 'Toilet Seats & Sanitaryware',
         categoryId: 'toilets',
         finish: 'Ionized Self-Clean Glaze',
@@ -490,7 +490,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'ts-5',
-        name: 'Nordic Compact Wall-Mounted WC',
+        name: 'Toilet 5',
         category: 'Toilet Seats & Sanitaryware',
         categoryId: 'toilets',
         finish: 'Satin Ceramic Shield',
@@ -521,7 +521,7 @@ export const CATEGORY_LANES = [
     items: [
       {
         id: 'mc-1',
-        name: 'Fluted Artisan Ceramic Vessels',
+        name: 'Ceramic 1',
         category: 'More Ceramic Creations',
         categoryId: 'ceramics',
         finish: 'Kiln-Fired Matte Bisque',
@@ -541,7 +541,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'mc-2',
-        name: 'Sculptural Freestanding Ceramic Tub',
+        name: 'Ceramic 2',
         category: 'More Ceramic Creations',
         categoryId: 'ceramics',
         finish: 'Silk Porcelain Enamel',
@@ -561,7 +561,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'mc-3',
-        name: 'Minimalist Ceramic Bath & Vanity Set',
+        name: 'Ceramic 3',
         category: 'More Ceramic Creations',
         categoryId: 'ceramics',
         finish: 'Speckled Satin Glaze',
@@ -581,7 +581,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'mc-4',
-        name: 'Gallery Ceramic Planters & Urns',
+        name: 'Ceramic 4',
         category: 'More Ceramic Creations',
         categoryId: 'ceramics',
         finish: 'Soft Alabaster Glaze',
@@ -601,7 +601,7 @@ export const CATEGORY_LANES = [
       },
       {
         id: 'mc-5',
-        name: 'Chef Fireclay Ceramic Kitchen Sink',
+        name: 'Ceramic 5',
         category: 'More Ceramic Creations',
         categoryId: 'ceramics',
         finish: 'Heavy-Duty Armor Glaze',
@@ -632,7 +632,7 @@ export const ALL_PRODUCTS = CATEGORY_LANES.flatMap((lane) => lane.items);
 export const STUDIO_GRANITES = [
   {
     id: 'carrara-white',
-    name: 'Bianco Carrara',
+    name: 'Granite 1',
     origin: 'Pearl Veined Stone',
     swatch: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 55%, #cbd5e1 100%)',
     image: 'https://images.unsplash.com/photo-1547052178-7f2c5a20c332?auto=format&fit=crop&w=900&q=80',
@@ -640,7 +640,7 @@ export const STUDIO_GRANITES = [
   },
   {
     id: 'sierra-granite',
-    name: 'Sierra Natural',
+    name: 'Granite 2',
     origin: 'Crystalline Quarry',
     swatch: 'linear-gradient(135deg, #d6d3d1 0%, #a8a29e 50%, #78716c 100%)',
     image: 'https://images.unsplash.com/photo-1562826586-66f0dd5c3a66?auto=format&fit=crop&w=900&q=80',
@@ -648,7 +648,7 @@ export const STUDIO_GRANITES = [
   },
   {
     id: 'alabaster-sand',
-    name: 'Alabaster Sand',
+    name: 'Granite 3',
     origin: 'Warm Travertine Cut',
     swatch: 'linear-gradient(135deg, #f5efe6 0%, #e5d5c0 55%, #c7b093 100%)',
     image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=80',
@@ -656,7 +656,7 @@ export const STUDIO_GRANITES = [
   },
   {
     id: 'arctic-frost',
-    name: 'Arctic Quartz',
+    name: 'Granite 4',
     origin: 'Ultra-Bright Slab',
     swatch: 'linear-gradient(135deg, #ffffff 0%, #eef2f6 60%, #dbeafe 100%)',
     image: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80',

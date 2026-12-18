@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Calculator, Copy, Home, LayoutGrid, Phone, ShoppingBag, Sliders } from 'lucide-react';
+import { Calculator, Copy, Home, LayoutGrid, Phone, Settings, ShoppingBag, Sliders } from 'lucide-react';
 import { CONTACT_INFO } from '../data.js';
 
 export default function NavbarDock({ activeNav, setActiveNav, shortlistCount, onOpenShortlist, onCopyPhone }) {
@@ -10,6 +10,7 @@ export default function NavbarDock({ activeNav, setActiveNav, shortlistCount, on
       // { id: 'studio', label: 'Studio', icon: Sliders },
       { id: 'estimator', label: 'Estimator', icon: Calculator },
       { id: 'contact', label: 'Contact', icon: Phone },
+      { id: 'admin', label: 'Admin', icon: Settings },
     ],
     []
   );
@@ -31,7 +32,7 @@ export default function NavbarDock({ activeNav, setActiveNav, shortlistCount, on
   }, [updateDockPill]);
 
   useEffect(() => {
-    const sections = ['home', 'collection', 'estimator', 'contact'];
+    const sections = ['home', 'collection', 'estimator', 'contact', 'admin'];
     const handleScroll = () => {
       const scrollY = window.scrollY + 240;
       for (let i = sections.length - 1; i >= 0; i--) {
